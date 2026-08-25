@@ -1,6 +1,7 @@
 $(document).ready(function () {
 
   const CHAVE = 'rascunho_pedido';
+  const CHAVE_TEMA = 'tema';
   const CUPOM = 'ALUNO10';
   const PERCENTUAL = 0.10;
   const MENSAGEM_CUPOM = 'Cupom aplicado: 10% de desconto no subtotal.';
@@ -115,6 +116,23 @@ $(document).ready(function () {
     }
   }
 
+  function temaEfetivo() {
+    const forcado = document.documentElement.getAttribute('data-theme');
+    if (forcado) return forcado;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function atualizarIconeTema(tema) {
+    $('#icone-tema').attr('class', tema === 'dark' ? 'bi bi-sun' : 'bi bi-moon');
+  }
+
+  function alternarTema() {
+    const novo = temaEfetivo() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', novo);
+    localStorage.setItem(CHAVE_TEMA, novo);
+    atualizarIconeTema(novo);
+  }
+
   function limparPedido() {
     localStorage.removeItem(CHAVE);
 
@@ -157,7 +175,9 @@ $(document).ready(function () {
   $('#btn-cupom').on('click', aplicarCupom);
   $('#btn-finalizar').on('click', salvarPedido);
   $('#btn-limpar').on('click', limparPedido);
+  $('#btn-tema').on('click', alternarTema);
 
+  atualizarIconeTema(temaEfetivo());
   restaurarPedido();
   calcularTotal();
 

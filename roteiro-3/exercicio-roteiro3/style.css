@@ -19,7 +19,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #000000;
     --surface: #1c1c1e;
     --text: #f5f5f7;
@@ -37,6 +37,33 @@
     --card-shadow: none;
     --arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2398989d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --text: #f5f5f7;
+  --text-secondary: #98989d;
+  --separator: rgba(255, 255, 255, .12);
+  --field: #2c2c2e;
+  --field-border: rgba(255, 255, 255, .18);
+  --track: rgba(120, 120, 128, .32);
+  --accent: #0a84ff;
+  --accent-hover: #3d9bff;
+  --focus-ring: rgba(10, 132, 255, .38);
+  --switch-on: #30d158;
+  --green-text: #30d158;
+  --red-text: #ff453a;
+  --card-shadow: none;
+  --arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2398989d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 :root {
@@ -64,10 +91,47 @@ body {
   margin-bottom: 2.5rem;
 }
 
-.eyebrow {
-  margin: 0 0 .5rem;
+.page-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: .625rem;
+}
+
+.page-head-top h1 {
+  margin-bottom: 0;
+}
+
+.btn-tema {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  background-color: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: 980px;
+}
+
+.btn-tema:hover {
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+.page-foot {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--separator);
+}
+
+.page-foot p {
+  margin: 0;
   font-size: .8125rem;
-  font-weight: 500;
   color: var(--text-secondary);
 }
 
