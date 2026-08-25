@@ -83,7 +83,7 @@ body {
 
 .page {
   max-width: 1080px;
-  padding-top: 4rem;
+  padding-top: 2.25rem;
   padding-bottom: 4rem;
 }
 
@@ -451,7 +451,7 @@ h1 {
 
 @media (max-width: 575.98px) {
   .page {
-    padding-top: 2.5rem;
+    padding-top: 1.75rem;
     padding-bottom: 2.5rem;
   }
 
