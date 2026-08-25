@@ -102,11 +102,11 @@ h1 {
 }
 
 .field {
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
 .field-last,
-.row .field {
+.col-sm-6 > .field {
   margin-bottom: 0;
 }
 
@@ -268,10 +268,17 @@ h1 {
   color: var(--red-text);
 }
 
+.summary-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
 .summary-list {
   --bs-list-group-bg: transparent;
   --bs-list-group-border-color: var(--separator);
   --bs-list-group-color: var(--text);
+  flex: 1 0 auto;
+  margin-bottom: 0;
 }
 
 .summary-list .list-group-item {
@@ -372,9 +379,9 @@ h1 {
 }
 
 @media (min-width: 992px) {
-  .summary-card {
-    position: sticky;
-    top: 2rem;
+  .col-lg-7 > .card,
+  .col-lg-5 > .card {
+    height: 100%;
   }
 }
 
