@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanchonete Express</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container page">
+
+  <header class="page-head">
+    <p class="eyebrow">IFSC Garopaba &middot; ProgWeb 2</p>
+    <h1>Lanchonete Express</h1>
+    <p class="page-sub">Monte seu pedido e acompanhe o valor sendo calculado em tempo real.</p>
+  </header>
+
+  <div class="row g-4">
+
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="section-title">Monte o seu pedido</h2>
+
+          <div class="field">
+            <label class="form-label" for="select-lanche">Lanche principal</label>
+            <select class="form-select" id="select-lanche">
+              <option value="0">Selecione um lanche</option>
+              <option value="18.00">X-Burger Cl&aacute;ssico &mdash; R$ 18,00</option>
+              <option value="22.00">X-Salada Especial &mdash; R$ 22,00</option>
+              <option value="26.00">X-Bacon Supremo &mdash; R$ 26,00</option>
+              <option value="24.00">Combo Vegano Verde &mdash; R$ 24,00</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <p class="form-label">Adicionais</p>
+            <div class="switch-list">
+              <div class="form-check form-switch switch-row">
+                <input class="form-check-input check-adicional" type="checkbox" role="switch" id="add-queijo" value="4.00">
+                <label class="form-check-label" for="add-queijo">Queijo extra</label>
+                <span class="badge price-badge">R$ 4,00</span>
+              </div>
+              <div class="form-check form-switch switch-row">
+                <input class="form-check-input check-adicional" type="checkbox" role="switch" id="add-bacon" value="5.00">
+                <label class="form-check-label" for="add-bacon">Bacon crocante</label>
+                <span class="badge price-badge">R$ 5,00</span>
+              </div>
+              <div class="form-check form-switch switch-row">
+                <input class="form-check-input check-adicional" type="checkbox" role="switch" id="add-batata" value="8.00">
+                <label class="form-check-label" for="add-batata">Batata frita P</label>
+                <span class="badge price-badge">R$ 8,00</span>
+              </div>
+              <div class="form-check form-switch switch-row">
+                <input class="form-check-input check-adicional" type="checkbox" role="switch" id="add-refri" value="6.00">
+                <label class="form-check-label" for="add-refri">Refrigerante lata</label>
+                <span class="badge price-badge">R$ 6,00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <div class="field">
+                <label class="form-label" for="input-qtd">Quantidade</label>
+                <div class="input-group qty-group">
+                  <button class="btn btn-step" type="button" id="btn-menos" aria-label="Diminuir quantidade"><i class="bi bi-dash-lg"></i></button>
+                  <input class="form-control" type="number" id="input-qtd" value="1" min="1" max="99">
+                  <button class="btn btn-step" type="button" id="btn-mais" aria-label="Aumentar quantidade"><i class="bi bi-plus-lg"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="field">
+                <label class="form-label" for="select-entrega">Entrega</label>
+                <select class="form-select" id="select-entrega">
+                  <option value="0">Retirada no balc&atilde;o</option>
+                  <option value="7.00">Tele-entrega &mdash; R$ 7,00</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field field-last">
+            <label class="form-label" for="input-cupom">Cupom de desconto</label>
+            <div class="input-group">
+              <input class="form-control" type="text" id="input-cupom" placeholder="Digite seu cupom" autocomplete="off">
+              <button class="btn btn-apply" type="button" id="btn-cupom">Aplicar</button>
+            </div>
+            <p class="feedback" id="feedback-cupom"></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card summary-card">
+        <div class="card-body">
+          <h2 class="section-title">Resumo</h2>
+
+          <ul class="list-group list-group-flush summary-list">
+            <li class="list-group-item">
+              <span>Lanche unit&aacute;rio</span>
+              <span class="amount" id="valor-lanche">R$ 0,00</span>
+            </li>
+            <li class="list-group-item">
+              <span>Adicionais</span>
+              <span class="amount" id="valor-adicionais">R$ 0,00</span>
+            </li>
+            <li class="list-group-item">
+              <span>Subtotal <span class="hint">(lanche + adicionais) &times; qtd</span></span>
+              <span class="amount" id="valor-subtotal">R$ 0,00</span>
+            </li>
+            <li class="list-group-item">
+              <span>Taxa de entrega</span>
+              <span class="amount" id="valor-entrega">R$ 0,00</span>
+            </li>
+            <li class="list-group-item">
+              <span>Desconto</span>
+              <span class="amount amount-discount" id="valor-desconto">R$ 0,00</span>
+            </li>
+          </ul>
+
+          <div class="total">
+            <p class="total-label">Total a pagar</p>
+            <p class="total-value" id="total-geral">R$ 0,00</p>
+          </div>
+
+          <button class="btn btn-primary btn-finalizar" type="button" id="btn-finalizar">Finalizar pedido</button>
+          <button class="btn btn-plain" type="button" id="btn-limpar">Limpar pedido</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast" id="toast-salvo" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-body" id="toast-texto">Pedido salvo neste navegador.</div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
